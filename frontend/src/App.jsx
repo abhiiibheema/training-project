@@ -105,136 +105,149 @@ function App() {
 
         <div className="app-container">
           <div className="form-section">
-        <form className="form-grid" onSubmit={handleSubmit}>
+        <form className="form-sections-container" onSubmit={handleSubmit}>
           
-          <div className="form-group">
-            <label>Age</label>
-            <input type="number" name="age" value={formData.age} onChange={handleChange} required />
+          <div className="form-category">
+            <h3>Demographics</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Age</label>
+                <input type="number" name="age" value={formData.age} onChange={handleChange} required />
+              </div>
+              <div className="form-group">
+                <label>Gender</label>
+                <select name="gender" value={formData.gender} onChange={handleChange}>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>City Type</label>
+                <select name="city_type" value={formData.city_type} onChange={handleChange}>
+                  <option value="Urban">Urban</option>
+                  <option value="Semi-Urban">Semi-Urban</option>
+                  <option value="Rural">Rural</option>
+                </select>
+              </div>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label>Gender</label>
-            <select name="gender" value={formData.gender} onChange={handleChange}>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
+          <div className="form-category">
+            <h3>Lifestyle</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>BMI</label>
+                <input type="number" step="0.1" name="bmi" value={formData.bmi} onChange={handleChange} required />
+              </div>
+              <div className="form-group">
+                <label>Smoker</label>
+                <select name="smoker" value={formData.smoker} onChange={handleChange}>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Physical Activity</label>
+                <select name="physical_activity_level" value={formData.physical_activity_level} onChange={handleChange}>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Daily Steps</label>
+                <input type="number" name="daily_steps" value={formData.daily_steps} onChange={handleChange} />
+              </div>
+              <div className="form-group">
+                <label>Sleep Hours</label>
+                <input type="number" step="0.1" name="sleep_hours" value={formData.sleep_hours} onChange={handleChange} />
+              </div>
+              <div className="form-group">
+                <label>Stress Level (1-10)</label>
+                <input type="number" min="1" max="10" name="stress_level" value={formData.stress_level} onChange={handleChange} />
+              </div>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label>BMI</label>
-            <input type="number" step="0.1" name="bmi" value={formData.bmi} onChange={handleChange} required />
+          <div className="form-category">
+            <h3>Health Conditions</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Diabetes</label>
+                <select name="diabetes" value={formData.diabetes} onChange={handleChange}>
+                  <option value={1}>Yes</option>
+                  <option value={0}>No</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Hypertension</label>
+                <select name="hypertension" value={formData.hypertension} onChange={handleChange}>
+                  <option value={1}>Yes</option>
+                  <option value={0}>No</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Heart Disease</label>
+                <select name="heart_disease" value={formData.heart_disease} onChange={handleChange}>
+                  <option value={1}>Yes</option>
+                  <option value={0}>No</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Asthma</label>
+                <select name="asthma" value={formData.asthma} onChange={handleChange}>
+                  <option value={1}>Yes</option>
+                  <option value={0}>No</option>
+                </select>
+              </div>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label>Smoker</label>
-            <select name="smoker" value={formData.smoker} onChange={handleChange}>
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
+          <div className="form-category">
+            <h3>Healthcare Utilization</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Doctor Visits/Year</label>
+                <input type="number" name="doctor_visits_per_year" value={formData.doctor_visits_per_year} onChange={handleChange} />
+              </div>
+              <div className="form-group">
+                <label>Hospital Admissions</label>
+                <input type="number" name="hospital_admissions" value={formData.hospital_admissions} onChange={handleChange} />
+              </div>
+              <div className="form-group">
+                <label>Medication Count</label>
+                <input type="number" name="medication_count" value={formData.medication_count} onChange={handleChange} />
+              </div>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label>Diabetes</label>
-            <select name="diabetes" value={formData.diabetes} onChange={handleChange}>
-              <option value={1}>Yes</option>
-              <option value={0}>No</option>
-            </select>
+          <div className="form-category">
+            <h3>Financial & Insurance</h3>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Insurance Type</label>
+                <select name="insurance_type" value={formData.insurance_type} onChange={handleChange}>
+                  <option value="Private">Private</option>
+                  <option value="Government">Government</option>
+                  <option value="None">None</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Coverage %</label>
+                <input type="number" name="insurance_coverage_pct" value={formData.insurance_coverage_pct} onChange={handleChange} />
+              </div>
+              <div className="form-group">
+                <label>Previous Year Cost</label>
+                <input type="number" step="0.01" name="previous_year_cost" value={formData.previous_year_cost} onChange={handleChange} />
+              </div>
+            </div>
           </div>
 
-          <div className="form-group">
-            <label>Hypertension</label>
-            <select name="hypertension" value={formData.hypertension} onChange={handleChange}>
-              <option value={1}>Yes</option>
-              <option value={0}>No</option>
-            </select>
+          <div className="submit-container">
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? 'Predicting...' : 'Predict Cost'}
+            </button>
           </div>
-          
-          <div className="form-group">
-            <label>Heart Disease</label>
-            <select name="heart_disease" value={formData.heart_disease} onChange={handleChange}>
-              <option value={1}>Yes</option>
-              <option value={0}>No</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Asthma</label>
-            <select name="asthma" value={formData.asthma} onChange={handleChange}>
-              <option value={1}>Yes</option>
-              <option value={0}>No</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Physical Activity</label>
-            <select name="physical_activity_level" value={formData.physical_activity_level} onChange={handleChange}>
-              <option value="Low">Low</option>
-              <option value="Medium">Medium</option>
-              <option value="High">High</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Daily Steps</label>
-            <input type="number" name="daily_steps" value={formData.daily_steps} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>Sleep Hours</label>
-            <input type="number" step="0.1" name="sleep_hours" value={formData.sleep_hours} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>Stress Level (1-10)</label>
-            <input type="number" min="1" max="10" name="stress_level" value={formData.stress_level} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>Doctor Visits/Year</label>
-            <input type="number" name="doctor_visits_per_year" value={formData.doctor_visits_per_year} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>Hospital Admissions</label>
-            <input type="number" name="hospital_admissions" value={formData.hospital_admissions} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>Medication Count</label>
-            <input type="number" name="medication_count" value={formData.medication_count} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>Insurance Type</label>
-            <select name="insurance_type" value={formData.insurance_type} onChange={handleChange}>
-              <option value="Private">Private</option>
-              <option value="Government">Government</option>
-              <option value="None">None</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Coverage %</label>
-            <input type="number" name="insurance_coverage_pct" value={formData.insurance_coverage_pct} onChange={handleChange} />
-          </div>
-
-          <div className="form-group">
-            <label>City Type</label>
-            <select name="city_type" value={formData.city_type} onChange={handleChange}>
-              <option value="Urban">Urban</option>
-              <option value="Semi-Urban">Semi-Urban</option>
-              <option value="Rural">Rural</option>
-            </select>
-          </div>
-          
-          <div className="form-group">
-            <label>Previous Year Cost</label>
-            <input type="number" step="0.01" name="previous_year_cost" value={formData.previous_year_cost} onChange={handleChange} />
-          </div>
-
-          <button type="submit" className="submit-btn" disabled={loading}>
-            {loading ? 'Predicting...' : 'Predict Cost'}
-          </button>
         </form>
       </div>
 

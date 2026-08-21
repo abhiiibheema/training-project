@@ -173,6 +173,38 @@ body {
 }
 
 /* Form Styles */
+.form-sections-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-category {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 1.5rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-category:hover {
+  border-color: rgba(0, 230, 118, 0.3);
+}
+
+.form-category h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #00e676;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.submit-container {
+  margin-top: 1rem;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
