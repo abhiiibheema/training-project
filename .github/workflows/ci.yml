@@ -63,7 +63,28 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           
-      - name: Build and push Docker image
+      - name: Build Docker image locally
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          load: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/medical-ai:test
+
+      - name: Test Docker Container (Integration Test)
+        run: |
+          echo "Spinning up the container..."
+          docker run -d -p 8000:8000 -p 5173:5173 --name test-app ${{ secrets.DOCKERHUB_USERNAME }}/medical-ai:test
+          
+          echo "Waiting for server to start..."
+          sleep 10
+          
+          echo "Pinging frontend to ensure it's alive..."
+          curl --fail http://localhost:5173/ || (docker logs test-app && exit 1)
+          
+          echo "Success! Cleaning up test container..."
+          docker rm -f test-app
+
+      - name: Push Docker image to Hub
         uses: docker/build-push-action@v5
         with:
           context: .

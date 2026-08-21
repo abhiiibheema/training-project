@@ -1,38 +1,33 @@
-# Stage 1: Build the React frontend
-FROM node:20-alpine AS frontend-builder
-WORKDIR /app/frontend
-COPY frontend/package*.json ./
-RUN npm install
-COPY frontend/ .
-RUN npm run build
+# Use an image that has both Python and Node.js pre-installed
+FROM nikolaik/python-nodejs:python3.10-nodejs20-slim
 
-# Stage 2: Build the FastAPI backend
-FROM python:3.10-slim
 WORKDIR /app
 
 # Install poetry
 RUN pip install poetry
+RUN poetry config virtualenvs.create false
 
-# Copy backend dependencies
+# Copy backend dependency files and install
 COPY backend/pyproject.toml backend/poetry.lock* ./backend/
 WORKDIR /app/backend
-RUN poetry config virtualenvs.create false && poetry install --no-root --no-interaction --no-ansi
+RUN poetry install --no-root --no-interaction --no-ansi
 
-# Copy the model and other necessary root files
+# Copy frontend dependency files and install
 WORKDIR /app
-COPY medical_cost_model.joblib .
-COPY input_schema.json .
+COPY frontend/package*.json ./frontend/
+WORKDIR /app/frontend
+RUN npm install
 
-# Copy backend code
-COPY backend/ ./backend/
+# Copy the rest of the application code
+WORKDIR /app
+COPY . .
 
-# Copy built frontend from Stage 1 into the backend's static directory
-COPY --from=frontend-builder /app/frontend/dist ./backend/static
+# Make start script executable
+RUN chmod +x ./start.sh
 
-WORKDIR /app/backend
-
-# Expose port
+# Expose both backend and frontend ports
 EXPOSE 8000
+EXPOSE 5173
 
-# Start server
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Run the start script to launch both servers
+CMD ["./start.sh"]

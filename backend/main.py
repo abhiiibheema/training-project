@@ -92,21 +92,6 @@ def get_recommendations(request: schemas.RecommendationRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# Mount static files (the built frontend assets)
-static_path = os.path.join(os.path.dirname(__file__), "static")
-if os.path.exists(static_path):
-    app.mount("/assets", StaticFiles(directory=os.path.join(static_path, "assets")), name="assets")
-
-    # Serve the main index.html for all other non-API routes
-    @app.get("/{full_path:path}")
-    async def serve_frontend(full_path: str):
-        if full_path.startswith("predict") or full_path.startswith("recommendations") or full_path.startswith("docs") or full_path.startswith("openapi.json"):
-            return {"detail": "Not Found"}
-        index_file = os.path.join(static_path, "index.html")
-        if os.path.exists(index_file):
-            return FileResponse(index_file)
-        return {"message": "Frontend not built or static directory missing"}
-else:
-    @app.get("/")
-    def read_root():
-        return {"message": "Welcome to Medical Cost Prediction API (Frontend not built)"}
+@app.get("/")
+def read_root():
+    return {"message": "Welcome to Medical Cost Prediction API"}
