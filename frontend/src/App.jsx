@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 
 function App() {
   const [formData, setFormData] = useState({
@@ -25,12 +26,14 @@ function App() {
 
   const [prediction, setPrediction] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [aiRecommendations, setAiRecommendations] = useState("");
+  const [loadingAi, setLoadingAi] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type } = e.target;
     let parsedValue = value;
     
-    if (type === 'number') {
+    if (type === 'number' || ['diabetes', 'hypertension', 'heart_disease', 'asthma'].includes(name)) {
       parsedValue = value === '' ? '' : Number(value);
     }
     
@@ -40,6 +43,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setAiRecommendations("");
     try {
       const response = await fetch('http://localhost:8000/predict', {
         method: 'POST',
@@ -63,14 +67,44 @@ function App() {
     }
   };
 
-  return (
-    <div className="app-container">
-      <div className="header-section">
-        <h1>Medical Cost Predictor</h1>
-        <p className="subtitle">AI-driven analysis for annual medical expenses</p>
-      </div>
+  const handleAskAi = async () => {
+    setLoadingAi(true);
+    try {
+      const response = await fetch('http://localhost:8000/recommendations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, predicted_cost: prediction })
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setAiRecommendations(data.recommendations);
+      } else {
+        console.error('AI failed', data);
+        alert('Failed to get AI recommendations.');
+      }
+    } catch (error) {
+      console.error('Error fetching AI recommendations', error);
+      alert('Network error.');
+    } finally {
+      setLoadingAi(false);
+    }
+  };
 
-      <div className="form-section">
+  return (
+    <>
+      <nav className="navbar">
+        <div className="nav-brand">MedicalAI</div>
+      </nav>
+
+      <main className="main-content">
+        <h1 className="hero-title">Predictive Cost Analysis</h1>
+        <p className="hero-subtitle">
+          MedicalAI is a predictive platform for healthcare providers
+          digitising, standardising, and enforcing cost-critical processes.
+        </p>
+
+        <div className="app-container">
+          <div className="form-section">
         <form className="form-grid" onSubmit={handleSubmit}>
           
           <div className="form-group">
@@ -100,23 +134,35 @@ function App() {
           </div>
 
           <div className="form-group">
-            <label>Diabetes (0 or 1)</label>
-            <input type="number" name="diabetes" min="0" max="1" value={formData.diabetes} onChange={handleChange} />
+            <label>Diabetes</label>
+            <select name="diabetes" value={formData.diabetes} onChange={handleChange}>
+              <option value={1}>Yes</option>
+              <option value={0}>No</option>
+            </select>
           </div>
 
           <div className="form-group">
-            <label>Hypertension (0 or 1)</label>
-            <input type="number" name="hypertension" min="0" max="1" value={formData.hypertension} onChange={handleChange} />
+            <label>Hypertension</label>
+            <select name="hypertension" value={formData.hypertension} onChange={handleChange}>
+              <option value={1}>Yes</option>
+              <option value={0}>No</option>
+            </select>
           </div>
           
           <div className="form-group">
-            <label>Heart Disease (0 or 1)</label>
-            <input type="number" name="heart_disease" min="0" max="1" value={formData.heart_disease} onChange={handleChange} />
+            <label>Heart Disease</label>
+            <select name="heart_disease" value={formData.heart_disease} onChange={handleChange}>
+              <option value={1}>Yes</option>
+              <option value={0}>No</option>
+            </select>
           </div>
 
           <div className="form-group">
-            <label>Asthma (0 or 1)</label>
-            <input type="number" name="asthma" min="0" max="1" value={formData.asthma} onChange={handleChange} />
+            <label>Asthma</label>
+            <select name="asthma" value={formData.asthma} onChange={handleChange}>
+              <option value={1}>Yes</option>
+              <option value={0}>No</option>
+            </select>
           </div>
 
           <div className="form-group">
@@ -199,6 +245,24 @@ function App() {
             <div className="prediction-value">
               ${prediction.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
+            {!aiRecommendations && (
+              <button 
+                onClick={handleAskAi} 
+                className="demo-btn" 
+                style={{ marginTop: '2rem' }}
+                disabled={loadingAi}
+              >
+                {loadingAi ? 'Asking AI...' : 'Ask AI for Recommendations'}
+              </button>
+            )}
+            {aiRecommendations && (
+              <div className="ai-recommendations">
+                <h4>AI Recommendations</h4>
+                <div className="ai-text">
+                  <ReactMarkdown>{aiRecommendations}</ReactMarkdown>
+                </div>
+              </div>
+            )}
           </div>
         ) : (
           <div className="prediction-card">
@@ -209,6 +273,8 @@ function App() {
         )}
       </div>
     </div>
+  </main>
+</>
   );
 }
 

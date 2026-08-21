@@ -22,7 +22,7 @@ class PredictionRecord(Base):
     hospital_admissions = Column(Integer)
     medication_count = Column(Integer)
     insurance_type = Column(String)
-    insurance_coverage_pct = Column(Integer)
+    insurance_coverage_pct = Column(Float)
     city_type = Column(String)
     previous_year_cost = Column(Float)
 

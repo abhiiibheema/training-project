@@ -18,10 +18,18 @@ class PredictionRequest(BaseModel):
     hospital_admissions: int
     medication_count: int
     insurance_type: str
-    insurance_coverage_pct: int
+    insurance_coverage_pct: float
     city_type: str
     previous_year_cost: float
 
 
 class PredictionResponse(BaseModel):
     annual_medical_cost: float
+
+
+class RecommendationResponse(BaseModel):
+    recommendations: str
+
+
+class RecommendationRequest(PredictionRequest):
+    predicted_cost: float

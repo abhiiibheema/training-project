@@ -86,9 +86,11 @@ npm run dev
 - **Premium Glassmorphism UI**: Beautiful, fully responsive design with hover states and micro-animations.
 - **Cost Prediction**: Retrieves estimated costs from the API in real-time.
 - **Data Persistence**: Automatically stores every prediction request along with the calculated cost in a local SQLite database using SQLAlchemy ORM.
+- **AI Insurance Recommendations**: Leverages Google's Gemini AI to analyze predicted costs and patient profiles to provide tailored health insurance and financial strategies.
 
 ## Tech Stack
-- **Frontend**: React, Vite, Vanilla CSS
-- **Backend**: Python, FastAPI, Uvicorn, Pydantic
+- **Frontend**: React, Vite, Vanilla CSS, `react-markdown`
+- **Backend**: Python, FastAPI, Uvicorn, Pydantic, `python-dotenv`
 - **Database**: SQLite, SQLAlchemy, Alembic
+- **AI & Machine Learning**: `google-generativeai` (Gemini API), `joblib`, `pandas`, `scikit-learn` (ML modeling & inference)
 - **Code Quality**: Black, Bandit
